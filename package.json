@@ -1,0 +1,28 @@
+{
+  "name": "ucoursehub-v2",
+  "version": "0.1.0",
+  "private": true,
+  "description": "UCourseHub V2 — Academic course planning platform",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:api": "npm run start:dev --workspace=@ucoursehub/api",
+    "build": "npm run build --workspace=@ucoursehub/shared && npm run build --workspace=@ucoursehub/api",
+    "build:shared": "npm run build --workspace=@ucoursehub/shared",
+    "build:api": "npm run build --workspace=@ucoursehub/api",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "format": "prettier --write \"**/*.{ts,tsx,js,mjs,json,md,yml,yaml}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,mjs,json,md,yml,yaml}\""
+  },
+  "devDependencies": {
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.2"
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "npm": ">=10.0.0"
+  }
+}
